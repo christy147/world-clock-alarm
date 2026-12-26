@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="World clock and alarm app built with HTML, CSS and vanilla JavaScript.">
+  <title>World Clock and Alarm</title>
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>World Clock &amp; Alarm</h1>
+    <div class="controls">
+      <label>Theme
+        <select id="theme-select">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="neon">Neon</option>
+          <option value="sunset">Sunset</option>
+        </select>
+      </label>
+      <button type="button" id="format-btn" class="btn">12-hour</button>
+      <button type="button" id="full-btn" class="btn">Full screen</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" class="tab" data-tab="clock" aria-current="page">Clock</button>
+    <button type="button" class="tab" data-tab="world">World</button>
+    <button type="button" class="tab" data-tab="alarm">Alarm</button>
+  </nav>
+
+  <main>
+    <div id="missed" class="notice" role="alert" hidden>
+      <div><strong>Missed alarm</strong><ul id="missed-list"></ul></div>
+      <button type="button" id="missed-ok" class="btn">OK</button>
+    </div>
+    <div id="sound-hint" class="notice" hidden>
+      <span>Browser sound is locked until you tap the page once.</span>
+      <button type="button" class="btn primary">Enable sound</button>
+    </div>
+
+    <section id="panel-clock" class="panel" aria-label="Clock">
+      <svg id="analog" viewBox="0 0 200 200" role="img" aria-label="Analog clock">
+        <circle class="face" cx="100" cy="100" r="96"/>
+        <g id="ticks"></g>
+        <line id="hand-hour" class="hand hour" x1="100" y1="110" x2="100" y2="52"/>
+        <line id="hand-min" class="hand minute" x1="100" y1="114" x2="100" y2="28"/>
+        <line id="hand-sec" class="hand second" x1="100" y1="120" x2="100" y2="20"/>
+        <circle class="pin" cx="100" cy="100" r="5"/>
+      </svg>
+      <p id="digital" class="digital">--:--:--</p>
+      <p id="date-line" class="date-line"></p>
+      <p id="next-alarm" class="muted"></p>
+    </section>
+
+    <section id="panel-world" class="panel" aria-label="World clock" hidden>
+      <form id="city-form" class="card row">
+        <label class="grow">Add city <select id="city-add"></select></label>
+        <button type="submit" class="btn primary">Add</button>
+        <label class="grow">My city (pinned first) <select id="home-select"></select></label>
+      </form>
+      <ul id="city-list" class="city-list"></ul>
+      <article class="card">
+        <h2>Meeting strip</h2>
+        <p class="muted">Each column is one hour of your city's day. Green = office hours (9–17), dark = night. Outlined = now.</p>
+        <div id="strip" class="strip" tabindex="0" aria-label="24 hour comparison"></div>
+      </article>
+    </section>
+
+    <section id="panel-alarm" class="panel" aria-label="Alarms" hidden>
+      <form id="alarm-form" class="card">
+        <h2 id="form-title">New alarm</h2>
+        <div class="row">
+          <label>Time <input type="time" id="alarm-time" required></label>
+          <label class="grow">Label <input type="text" id="alarm-label" maxlength="40" placeholder="Morning run"></label>
+          <label>Sound
+            <select id="alarm-sound">
+              <option value="bell">Bell</option>
+              <option value="beep">Beep</option>
+              <option value="chime">Chime</option>
+              <option value="digital">Digital</option>
+            </select>
+          </label>
+          <button type="button" id="test-sound" class="btn">Test sound</button>
+        </div>
+        <fieldset class="days">
+          <legend>Repeat (leave empty to ring once)</legend>
+          <div id="day-boxes" class="row"></div>
+        </fieldset>
+        <div class="row">
+          <button type="submit" id="save-btn" class="btn primary">Add alarm</button>
+          <button type="button" id="cancel-edit" class="btn" hidden>Cancel</button>
+          <button type="button" id="quick-btn" class="btn">Set for next minute</button>
+        </div>
+      </form>
+      <ul id="alarm-list" class="alarm-list"></ul>
+      <p class="muted">Alarms ring only while this page is open. Keep the tab open and the volume up.</p>
+    </section>
+  </main>
+
+  <footer class="muted">Keys: 1 2 3 tabs · H 12/24 · T theme · F full screen · while ringing: S snooze, D dismiss</footer>
+
+  <div id="overlay" class="overlay" role="alertdialog" aria-modal="true" aria-labelledby="ring-label" hidden>
+    <div class="ring-box">
+      <div class="ring-icon" aria-hidden="true">⏰</div>
+      <p id="ring-time" class="digital"></p>
+      <h2 id="ring-label"></h2>
+      <button type="button" id="ring-unlock" class="btn" hidden>Turn on sound</button>
+      <div class="row center">
+        <button type="button" class="btn big" data-snooze="5">Snooze 5 min</button>
+        <button type="button" class="btn big" data-snooze="10">Snooze 10 min</button>
+        <button type="button" id="dismiss-btn" class="btn big primary">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/cities.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/alarm.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

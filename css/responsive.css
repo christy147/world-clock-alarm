@@ -1,0 +1,12 @@
+/* Mobile-first overrides: media queries only */
+@media (max-width: 600px) {
+  h1 { font-size: 1.2rem; }
+  .tabs { gap: 0; }
+  .tab { flex: 1; }
+  #alarm-form .row > label { flex: 1 1 100%; }
+  .alarm { flex-direction: column; align-items: flex-start; }
+  .notice { flex-direction: column; align-items: flex-start; }
+}
+@media (min-width: 1024px) {
+  #analog { width: 340px; }
+}
